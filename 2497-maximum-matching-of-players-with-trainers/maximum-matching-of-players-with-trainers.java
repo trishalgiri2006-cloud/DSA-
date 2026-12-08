@@ -2,17 +2,15 @@ class Solution {
     public int matchPlayersAndTrainers(int[] players, int[] trainers) {
         Arrays.sort(players);
         Arrays.sort(trainers);
-        int i=0,j=0,matching=0;
-        while(i<players.length && j<trainers.length){
-            if(players[i]<=trainers[j]){
-                matching++;
+
+        int i = 0;
+
+        for (int j = 0; j < trainers.length && i < players.length; j++) {
+            if (players[i] <= trainers[j]) {
                 i++;
-                j++;
-            }
-            else{
-                j++;
             }
         }
-        return matching;
+
+        return i;
     }
 }
